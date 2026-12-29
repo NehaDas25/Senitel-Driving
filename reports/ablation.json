@@ -1,0 +1,156 @@
+{
+  "config": "configs/cpu_demo.yaml",
+  "workers": 1,
+  "threads_per_worker": 4,
+  "wall_seconds": 409.1,
+  "results": [
+    {
+      "variant": "fusion",
+      "modalities": [
+        "video",
+        "sensors"
+      ],
+      "threads": 4,
+      "train_seconds": 160.5,
+      "peak_memory_mb": 923,
+      "threshold": 0.5,
+      "test": {
+        "threshold": 0.5,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "auroc": 1.0,
+        "auprc": 0.9999999999999999,
+        "tp": 44,
+        "tn": 56,
+        "fp": 0,
+        "fn": 0
+      },
+      "per_anomaly_type": {
+        "erratic_steer": {
+          "n": 8,
+          "flag_rate": 1.0
+        },
+        "hard_brake": {
+          "n": 10,
+          "flag_rate": 1.0
+        },
+        "near_collision_kinematics": {
+          "n": 9,
+          "flag_rate": 1.0
+        },
+        "false_alarm_rate": {
+          "n": 56,
+          "flag_rate": 0.0
+        },
+        "sensor_disagreement": {
+          "n": 5,
+          "flag_rate": 1.0
+        },
+        "visual_occlusion": {
+          "n": 12,
+          "flag_rate": 1.0
+        }
+      }
+    },
+    {
+      "variant": "camera_only",
+      "modalities": [
+        "video"
+      ],
+      "threads": 4,
+      "train_seconds": 205.0,
+      "peak_memory_mb": 898,
+      "threshold": 0.4695148169994354,
+      "test": {
+        "threshold": 0.4695148169994354,
+        "accuracy": 0.93,
+        "precision": 1.0,
+        "recall": 0.8409090909090909,
+        "f1": 0.9135802469135803,
+        "auroc": 0.9383116883116882,
+        "auprc": 0.956429095553963,
+        "tp": 37,
+        "tn": 56,
+        "fp": 0,
+        "fn": 7
+      },
+      "per_anomaly_type": {
+        "erratic_steer": {
+          "n": 8,
+          "flag_rate": 1.0
+        },
+        "hard_brake": {
+          "n": 10,
+          "flag_rate": 1.0
+        },
+        "near_collision_kinematics": {
+          "n": 9,
+          "flag_rate": 0.7777777777777778
+        },
+        "false_alarm_rate": {
+          "n": 56,
+          "flag_rate": 0.0
+        },
+        "sensor_disagreement": {
+          "n": 5,
+          "flag_rate": 0.0
+        },
+        "visual_occlusion": {
+          "n": 12,
+          "flag_rate": 1.0
+        }
+      }
+    },
+    {
+      "variant": "telemetry_only",
+      "modalities": [
+        "sensors"
+      ],
+      "threads": 4,
+      "train_seconds": 6.2,
+      "peak_memory_mb": 554,
+      "threshold": 0.10780676454305649,
+      "test": {
+        "threshold": 0.10780676454305649,
+        "accuracy": 0.99,
+        "precision": 1.0,
+        "recall": 0.9772727272727273,
+        "f1": 0.9885057471264368,
+        "auroc": 0.979301948051948,
+        "auprc": 0.9877990430622008,
+        "tp": 43,
+        "tn": 56,
+        "fp": 0,
+        "fn": 1
+      },
+      "per_anomaly_type": {
+        "erratic_steer": {
+          "n": 8,
+          "flag_rate": 1.0
+        },
+        "hard_brake": {
+          "n": 10,
+          "flag_rate": 1.0
+        },
+        "near_collision_kinematics": {
+          "n": 9,
+          "flag_rate": 1.0
+        },
+        "false_alarm_rate": {
+          "n": 56,
+          "flag_rate": 0.0
+        },
+        "sensor_disagreement": {
+          "n": 5,
+          "flag_rate": 1.0
+        },
+        "visual_occlusion": {
+          "n": 12,
+          "flag_rate": 0.9166666666666666
+        }
+      }
+    }
+  ]
+}

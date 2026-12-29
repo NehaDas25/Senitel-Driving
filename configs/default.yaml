@@ -1,0 +1,39 @@
+# DriveSentinel default experiment config.
+# Production training used ResNet-50 + longer sequences on proprietary logs.
+# These defaults are larger than cpu_demo.yaml; still CPU-feasible, a GPU is faster.
+
+data:
+  sequence_length: 8
+  frame_size: 64
+  sensor_dim: 9          # raw channels; derived features appended automatically
+  fps: 10
+  train_sequences: 480
+  val_sequences: 120
+  test_sequences: 120
+  anomaly_rate: 0.35
+  seed: 42
+
+model:
+  backbone: resnet18_lite   # resnet18_lite | resnet50
+  visual_embed_dim: 128
+  sensor_embed_dim: 64
+  hidden_dim: 128
+  lstm_layers: 1
+  dropout: 0.25
+  bidirectional: false
+  attention_heads: 1
+  modality_dropout: 0.2
+  modalities: [video, sensors]   # ablate with [video] or [sensors]
+
+train:
+  epochs: 15
+  batch_size: 16
+  lr: 0.002
+  weight_decay: 0.0001
+  num_workers: 0
+  num_threads: 0
+  device: auto
+  seed: 42
+  pos_weight: 1.4
+  checkpoint_dir: checkpoints
+  reports_dir: reports

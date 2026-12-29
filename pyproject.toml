@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drive-sentinel"
+version = "1.1.0"
+description = "Multimodal anomaly detection for autonomous-driving telemetry"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["notebooks", "infra", "data", "artifacts"]
+
+[tool.ruff.lint]
+# pycodestyle errors/warnings, pyflakes, bugbear.
+select = ["E", "F", "W", "B"]
+ignore = [
+  "B008",  # FastAPI's File()/Depends() defaults in signatures are idiomatic
+  "B905",  # zip(strict=...) not required
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Scripts and tests insert src/ into sys.path before importing the package.
+"scripts/*" = ["E402"]
+"tests/*" = ["E402"]

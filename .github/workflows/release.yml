@@ -1,0 +1,93 @@
+name: release
+
+# Builds, smoke-tests and pushes the serving image to GHCR, then creates a
+# GitHub Release with the committed checkpoint and metrics attached.
+# Runs only for version tags such as v1.0.0.
+on:
+  push:
+    tags: ["v*"]
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write   # create the GitHub Release
+      packages: write   # push to ghcr.io
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compute lowercase image name
+        id: image
+        run: echo "name=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/drive-sentinel" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Docker metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ steps.image.outputs.name }}
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=raw,value=latest
+
+      - name: Build image for smoke test
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          push: false
+          tags: drive-sentinel:release-test
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Smoke-test /health
+        run: |
+          docker run -d --name ds -p 8080:8080 --cpus 2 drive-sentinel:release-test
+          ok=0
+          for i in $(seq 1 60); do
+            if body=$(curl -fsS http://127.0.0.1:8080/health); then
+              echo "health: $body"
+              echo "$body" | python3 -c 'import json,sys; d=json.load(sys.stdin); sys.exit(0 if d.get("model_loaded") is True else "model_loaded is not true")'
+              ok=1
+              break
+            fi
+            sleep 2
+          done
+          docker logs ds || true
+          docker rm -f ds || true
+          [ "$ok" = 1 ] || { echo "service did not become healthy"; exit 1; }
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            checkpoints/best.pt
+            reports/metrics.json

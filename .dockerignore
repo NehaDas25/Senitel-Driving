@@ -1,0 +1,33 @@
+# Keep the build context small: only src/, configs/, scripts/,
+# requirements.txt and checkpoints/best.pt are needed by the Dockerfile.
+.git
+.github
+.venv
+venv
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+.ruff_cache
+.mypy_cache
+.ipynb_checkpoints
+*.egg-info
+.env
+.vscode
+.idea
+
+data
+artifacts
+reports
+tests
+notebooks
+infra
+docs
+.terraform
+
+# Only the released checkpoint goes into the image.
+checkpoints/*
+!checkpoints/best.pt
+
+*.md
+docker-compose.yml
+Makefile

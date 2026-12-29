@@ -1,0 +1,7 @@
+# Store text with LF in the repo (CI and Docker run on Linux); binaries untouched.
+* text=auto eol=lf
+*.pt binary
+*.png binary
+*.mp4 binary
+*.npy binary
+*.ps1 text eol=crlf

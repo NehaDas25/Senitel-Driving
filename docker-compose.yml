@@ -1,0 +1,25 @@
+services:
+  api:
+    build: .
+    image: drive-sentinel:latest
+    ports:
+      - "8080:8080"
+    environment:
+      DRIVESENTINEL_CKPT: /app/checkpoints/best.pt
+      DRIVESENTINEL_NUM_THREADS: "2"
+      OMP_NUM_THREADS: "2"
+    volumes:
+      # Mount the local checkpoint dir so a freshly trained best.pt is served
+      # without rebuilding the image.
+      - ./checkpoints:/app/checkpoints:ro
+    # Keep the container from saturating a shared laptop CPU / RAM.
+    cpus: "2"
+    mem_limit: 2g
+    memswap_limit: 2g
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=4)"]
+      interval: 20s
+      timeout: 5s
+      start_period: 30s
+      retries: 5

@@ -1,0 +1,40 @@
+# Python / tooling
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+.DS_Store
+.idea/
+.vscode/
+*.log
+.env
+
+# Data: synthetic data is regenerated deterministically in seconds
+# (python scripts/prepare_data.py), so it is not committed.
+# data/samples/*.mp4 stay committed on purpose.
+data/processed/
+data/raw/*
+!data/raw/README.md
+
+# Scratch run outputs (CI smoke runs, ablations, ad-hoc experiments)
+artifacts/
+
+# Checkpoints: only the released model is committed.
+checkpoints/*
+!checkpoints/.gitkeep
+!checkpoints/best.pt
+
+# reports/*.png and reports/metrics.json are committed on purpose.
+
+# Infra
+.terraform/
+terraform.tfstate*

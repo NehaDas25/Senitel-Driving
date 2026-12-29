@@ -1,0 +1,35 @@
+# Smallest end-to-end run. Used by GitHub Actions to prove the pipeline
+# (data -> train -> eval -> infer) still works. Not meant to score well.
+data:
+  sequence_length: 8
+  frame_size: 32
+  sensor_dim: 9
+  fps: 10
+  train_sequences: 48
+  val_sequences: 16
+  test_sequences: 16
+  anomaly_rate: 0.40
+  seed: 7
+
+model:
+  backbone: resnet18_lite
+  visual_embed_dim: 64
+  sensor_embed_dim: 32
+  hidden_dim: 64
+  lstm_layers: 1
+  dropout: 0.2
+  bidirectional: false
+  attention_heads: 1
+  modality_dropout: 0.15
+
+train:
+  epochs: 2
+  batch_size: 8
+  lr: 0.002
+  weight_decay: 0.0001
+  num_workers: 0
+  num_threads: 2
+  device: cpu
+  seed: 7
+  checkpoint_dir: artifacts/ci/checkpoints
+  reports_dir: artifacts/ci/reports
